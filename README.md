@@ -36,6 +36,7 @@ making.
 pressure
 
 **Kotak Mahindra Bank | Acquisition Assistant Manager (Jun 2021 – Feb 2022)**  
+
 • Onboarded 150+ new retail banking customers per quarter, driving **35% branch acquisition growth**.  
 • Increased cross-selling of financial products by **70%** through personalized outreach.  
 • Streamlined KYC/documentation processes, improving onboarding efficiency by **85%**.  
@@ -55,7 +56,7 @@ technical documentation
 ## 🛠️ Skills
 • **Languages** - Python, Java, JavaScript, C, C++ (basics)
 
-• **Backend & APIs**- REST APIs, DBMS, OOP, Java backend development
+• **Backend & APIs**- REST APIs, DBMS, OOPs, Java backend development
 
 • **AI & ML** - Claude API, OpenAI API, Prompt Engineering
 
