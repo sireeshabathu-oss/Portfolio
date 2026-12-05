@@ -3,180 +3,463 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bathu Sireesha | Portfolio</title>
+  <meta name="description" content="Portfolio of Sireesha, Computer Science graduate interested in AI and Software Engineering.">
+  <title>Sireesha | Software Engineer Portfolio</title>
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background: #090d1b;
       color: #f4f5ff;
       line-height: 1.7;
     }
+
     header {
-      padding: 22px 8%;
+      padding: 20px 8%;
+      background: #10162a;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
-      background: #10162a;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .logo { color: #a78bfa; font-size: 23px; font-weight: bold; }
+
+    .logo {
+      color: #a78bfa;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
     nav a {
       color: #ddd;
       text-decoration: none;
-      margin-left: 18px;
       font-size: 14px;
     }
-    nav a:hover { color: #a78bfa; }
-    section { padding: 75px 8%; }
+
+    nav a:hover {
+      color: #a78bfa;
+    }
+
+    section {
+      padding: 75px 8%;
+      scroll-margin-top: 75px;
+    }
+
     .hero {
-      min-height: 75vh;
+      min-height: 85vh;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
       background: linear-gradient(120deg, #10162a, #171334);
     }
-    .hero h1 { font-size: clamp(38px, 7vw, 65px); margin: 12px 0; }
-    .hero h1 span { color: #a78bfa; }
-    .hero p { color: #c4c7d8; max-width: 650px; }
-    .tag { color: #a78bfa; font-weight: bold; }
+
+    .hero-content {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 45px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .tag {
+      color: #a78bfa;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      margin: 12px 0;
+    }
+
+    .hero h1 span {
+      color: #a78bfa;
+    }
+
+    .hero h3 {
+      margin-bottom: 15px;
+      color: #ddd;
+    }
+
+    .hero p {
+      color: #c4c7d8;
+      max-width: 600px;
+    }
+
+    .profile-photo {
+      width: 270px;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #a78bfa;
+      box-shadow: 0 0 35px rgba(167, 139, 250, 0.3);
+    }
+
     .btn {
       display: inline-block;
       margin-top: 25px;
-      padding: 11px 22px;
+      padding: 12px 24px;
       background: #8b5cf6;
       color: white;
       text-decoration: none;
       border-radius: 7px;
       font-weight: bold;
     }
-    h2 { font-size: 30px; margin-bottom: 22px; color: #c4b5fd; }
-    .about, .contact { background: #0d1325; }
-    .content { max-width: 850px; color: #c4c7d8; }
-    .skills, .projects {
+
+    .btn:hover {
+      background: #7c3aed;
+    }
+
+    h2 {
+      color: #c4b5fd;
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    .about,
+    .contact {
+      background: #0d1325;
+    }
+
+    .content {
+      max-width: 850px;
+      color: #c4c7d8;
+    }
+
+    .content p {
+      margin-bottom: 14px;
+    }
+
+    .skills,
+    .projects {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
+
     .card {
       background: #151d34;
-      padding: 22px;
+      padding: 24px;
       border: 1px solid #293453;
       border-radius: 12px;
+      transition: transform 0.3s, border-color 0.3s;
     }
-    .card h3 { color: #c4b5fd; margin-bottom: 10px; }
-    .card p { color: #c4c7d8; font-size: 14px; }
-    .card a { color: #a78bfa; text-decoration: none; }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #a78bfa;
+    }
+
+    .card h3 {
+      color: #c4b5fd;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #c4c7d8;
+      font-size: 14px;
+    }
+
+    .card a,
+    .contact a {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
     footer {
       text-align: center;
       padding: 25px;
       color: #9ca3b8;
       background: #10162a;
     }
-    @media(max-width: 600px) {
-      header { flex-direction: column; }
-      nav a { margin: 0 7px; }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero p {
+        margin: auto;
+      }
+
+      .profile-photo {
+        width: 210px;
+        height: 210px;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">Sireesha.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">Sireesha.</div>
 
-<section class="hero" id="home">
-  <p class="tag">HELLO, WELCOME TO MY PORTFOLIO</p>
-  <h1>Hi, I'm <span>Sireesha</span></h1>
-  <h3>Aspiring Software Engineer | AI Enthusiast</h3>
-  <p>I'm a Computer Science graduate passionate about technology, artificial intelligence, and building practical software projects.</p>
-  <div>
-    <a class="btn" href="#projects">Explore My Projects</a>
-  </div>
-</section>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<section class="about" id="about">
-  <h2>About Me</h2>
-  <div class="content">
-    <p>I'm a B.Tech Computer Science graduate who enjoys learning new technologies and turning ideas into practical projects.</p>
-    <p>I'm interested in Artificial Intelligence, AI-powered applications, Python, Java, and software development.</p>
-    <p>My career interests include software engineering opportunities in South Korea, Vietnam, and Japan.</p>
-    <p>I'm always learning, experimenting, and growing as a developer.</p>
-  </div>
-</section>
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-content">
 
-<section id="skills">
-  <h2>Skills & Technologies</h2>
-  <div class="skills">
-    <div class="card">
-      <h3>Programming</h3>
-      <p>Python, Java, JavaScript, C, C++ (Basics)</p>
-    </div>
-    <div class="card">
-      <h3>AI & APIs</h3>
-      <p>Claude API, OpenAI API, Prompt Engineering, REST APIs</p>
-    </div>
-    <div class="card">
-      <h3>Database & Testing</h3>
-      <p>SQL, MySQL, Manual Testing, API Testing, Postman</p>
-    </div>
-    <div class="card">
-      <h3>Tools</h3>
-      <p>GitHub, Power BI, Excel, PowerPoint</p>
-    </div>
-  </div>
-</section>
+      <div class="hero-text">
+        <p class="tag">HELLO, WELCOME TO MY PORTFOLIO</p>
 
-<section class="about" id="projects">
-  <h2>Featured Projects</h2>
-  <div class="projects">
-    <div class="card">
-      <h3>Competitive Intelligence Crew</h3>
-      <p>A two-agent AI research system built using CrewAI to collect and analyze market information.</p>
-      <a href="https://github.com/sireeshabathu-oss/competitive-intelligence-crew" target="_blank">View Project →</a>
-    </div>
-    <div class="card">
-      <h3>Match Profile to Positions</h3>
-      <p>A project focused on matching candidate profiles with suitable job positions.</p>
-      <a href="https://github.com/sireeshabathu-oss/match-profile-to-positions" target="_blank">View Project →</a>
-    </div>
-    <div class="card">
-      <h3>Profile ↔ Position Matcher</h3>
-      <p>A project that explores profile and job-position matching.</p>
-      <a href="https://github.com/sireeshabathu-oss/Profile--position-matcher" target="_blank">View Project →</a>
-    </div>
-    <div class="card">
-      <h3>Portfolio Website</h3>
-      <p>My personal portfolio showcasing my skills, projects, and learning journey.</p>
-      <a href="https://github.com/sireeshabathu-oss/Portfolio" target="_blank">View Repository →</a>
-    </div>
-  </div>
-</section>
+        <h1>Hi, I'm <span>Sireesha</span></h1>
 
-<section id="contact">
-  <h2>Let's Connect</h2>
-  <div class="content">
-    <p>I'm open to learning, collaboration, and exciting opportunities in software engineering and AI.</p>
-    <p style="margin-top:15px;">
-      <a href="https://github.com/sireeshabathu-oss" style="color:#a78bfa;">GitHub</a>
-      &nbsp; | &nbsp;
-      <a href="https://www.linkedin.com/" style="color:#a78bfa;">LinkedIn</a>
-    </p>
-  </div>
-</section>
+        <h3>Aspiring Software Engineer | AI Enthusiast</h3>
 
-<footer>
-  <p>© 2026 Sireesha | Built with passion 💜</p>
-</footer>
+        <p>
+          I'm a Computer Science graduate passionate about
+          technology, Artificial Intelligence, and building
+          practical software projects.
+        </p>
+
+        <a class="btn" href="#projects">Explore My Projects</a>
+      </div>
+
+      <img
+        src="profile.jpg"
+        alt="Sireesha's Profile Photo"
+        class="profile-photo"
+      >
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+
+    <div class="content">
+      <p>
+        🎓 B.Tech Graduate in Computer Science.
+      </p>
+
+      <p>
+        🤖 Interested in Artificial Intelligence and AI-powered applications.
+      </p>
+
+      <p>
+        🐍 Learning and building with Python.
+      </p>
+
+      <p>
+        🚀 Exploring AI agents and automation.
+      </p>
+
+      <p>
+        💡 Love solving problems and creating practical projects.
+      </p>
+
+      <p>
+        🌏 Aspiring to build my software engineering career
+        in South Korea, Vietnam, and Japan.
+      </p>
+
+      <p>
+        🌱 Always learning and growing as a developer.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills & Technologies</h2>
+
+    <div class="skills">
+
+      <div class="card">
+        <h3>💻 Programming</h3>
+        <p>Python, Java, JavaScript, C, C++ (Basics)</p>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Backend & APIs</h3>
+        <p>REST APIs, DBMS, OOP, Java Backend Development</p>
+      </div>
+
+      <div class="card">
+        <h3>🤖 AI & ML</h3>
+        <p>Claude API, OpenAI API, Prompt Engineering</p>
+      </div>
+
+      <div class="card">
+        <h3>🗄️ Databases</h3>
+        <p>SQL, MySQL</p>
+      </div>
+
+      <div class="card">
+        <h3>🧪 Testing</h3>
+        <p>API Testing, Manual Testing, Postman</p>
+      </div>
+
+      <div class="card">
+        <h3>🔧 Tools</h3>
+        <p>GitHub, Power BI, Excel, PowerPoint</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="about" id="projects">
+    <h2>Featured Projects</h2>
+
+    <div class="projects">
+
+      <div class="card">
+        <h3>🤖 Competitive Intelligence Crew</h3>
+        <p>
+          A two-agent AI research system built using CrewAI
+          to collect and analyze market information.
+        </p>
+        <a class="project-link"
+           href="https://github.com/sireeshabathu-oss/competitive-intelligence-crew"
+           target="_blank" rel="noopener noreferrer">
+          View Project →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>💼 Match Profile to Positions</h3>
+        <p>
+          A project focused on matching candidate profiles
+          with suitable job positions.
+        </p>
+        <a class="project-link"
+           href="https://github.com/sireeshabathu-oss/match-profile-to-positions"
+           target="_blank" rel="noopener noreferrer">
+          View Project →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Profile ↔ Position Matcher</h3>
+        <p>
+          A project that explores profile and job-position matching.
+        </p>
+        <a class="project-link"
+           href="https://github.com/sireeshabathu-oss/Profile--position-matcher"
+           target="_blank" rel="noopener noreferrer">
+          View Project →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Portfolio Website</h3>
+        <p>
+          My personal website showcasing my skills,
+          projects, and developer journey.
+        </p>
+        <a class="project-link"
+           href="https://github.com/sireeshabathu-oss/Portfolio"
+           target="_blank" rel="noopener noreferrer">
+          View Repository →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2>My Resume</h2>
+
+    <div class="content">
+      <p>
+        Interested in learning more about my education,
+        technical skills, and projects?
+      </p>
+
+      <p>
+        My resume will be available here soon.
+      </p>
+
+      <!-- Add your resume PDF link here later -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Let's Connect</h2>
+
+    <div class="content">
+      <p>
+        I'm open to learning, collaboration, and exciting
+        opportunities in Software Engineering and AI.
+      </p>
+
+      <p style="margin-top: 20px;">
+        <a href="https://github.com/sireeshabathu-oss"
+           target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="https://www.linkedin.com/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Sireesha | Built with passion 💜</p>
+  </footer>
 
 </body>
 </html>
