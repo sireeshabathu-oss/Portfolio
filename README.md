@@ -28,10 +28,8 @@ detail-oriented, and ready to ship production-ready code from day one
 
 • Design structured lesson frameworks applying systematic decomposition — the same discipline required
 for writing readable, maintainable production code.
-
 • Built self-maintained spreadsheet dashboards to track student progress using data-driven decision
 making.
-
 • Manage multiple cohorts simultaneously, demonstrating structured prioritisation and composure under
 pressure
 
@@ -47,7 +45,6 @@ pressure
 
 • Taught Mathematics and core subjects across multiple grade levels, adapting to individual learning gaps
 through iterative feedback.
-
 • Simplified complex problems into clear step-by-step solutions — directly applicable to debugging and
 technical documentation
 
